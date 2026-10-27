@@ -66,6 +66,19 @@ h1 {
     line-height: 1.45;
 }
 
+.question.correct {
+    border-color: #527146;
+}
+
+.question.incorrect {
+    border-color: #b95b48;
+}
+
+.feedback {
+    margin: 14px 0 0;
+    font-weight: 700;
+}
+
 .answer {
     display: flex;
     align-items: flex-start;
@@ -99,6 +112,11 @@ h1 {
 
 .submit-button:hover {
     background: #3e5935;
+}
+
+.submit-button:disabled {
+    background: #788273;
+    cursor: not-allowed;
 }
 
 .submit-button:focus-visible,
