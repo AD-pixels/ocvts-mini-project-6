@@ -1,28 +1,28 @@
-// Edit these questions and answer choices to change the quiz.
+
 const questions = [
     {
-        question: "Which dimension do players start in?",
-        answers: ["The Nether", "The Overworld", "The End", "The Aether"],
-        correct: 1
-    },
-    {
-        question: "Which material do you need to build a Nether portal?",
-        answers: ["Obsidian", "Iron blocks", "Sandstone", "Bedrock"],
+        question: "Which two items are combined to craft an Eye of Ender?",
+        answers: ["Blaze powder and an ender pearl", "Ghast tear and an ender pearl", "Blaze rod and a chorus fruit", "Magma cream and a fire charge"],
         correct: 0
     },
     {
-        question: "What is the name of the dragon boss in the End?",
-        answers: ["Red Dragon", "Wither Dragon", "Ender Dragon", "Sky Dragon"],
+        question: "How many bookshelves must be correctly placed around an enchanting table to unlock level-30 enchantments?",
+        answers: ["12", "14", "15", "18"],
         correct: 2
     },
     {
-        question: "How many iron ingots are needed to craft an iron pickaxe?",
-        answers: ["Two", "Three", "Four", "Five"],
-        correct: 1
+        question: "Which ingredient turns an Awkward Potion into a Potion of Slow Falling?",
+        answers: ["Phantom membrane", "Rabbit's foot", "Glistering melon slice", "Fermented spider eye"],
+        correct: 0
     },
     {
-        question: "How many crafting spaces does a player inventory crafting grid have?",
-        answers: ["Four", "Six", "Eight", "Nine"],
+        question: "A redstone comparator in compare mode receives a side signal stronger than its rear input. What does it output?",
+        answers: ["The side signal's strength", "The rear signal's strength", "No signal", "A signal one strength weaker than the rear input"],
+        correct: 2
+    },
+    {
+        question: "When traveling from the Nether to the Overworld, how do horizontal coordinates relate?",
+        answers: ["Multiply both coordinates by 8", "Divide both coordinates by 8", "Add 8 to both coordinates", "The coordinates stay the same"],
         correct: 0
     }
 ];
@@ -50,7 +50,7 @@ quiz.addEventListener("submit", (event) => {
     );
 
     if (unanswered !== -1) {
-        result.textContent = "Please answer every question before submitting.";
+        result.textContent = "Answer every question";
         result.hidden = false;
         quiz.querySelector(`input[name="question-${unanswered}"]`).focus();
         return;
@@ -73,9 +73,9 @@ quiz.addEventListener("submit", (event) => {
     quiz.querySelectorAll("input").forEach((input) => input.disabled = true);
     quiz.querySelector('button[type="submit"]').disabled = true;
 
-    let message = "Nice try! Have another go.";
+    let message = "Good try";
     if (score === questions.length) message = "Perfect score! You know your Minecraft stuff.";
-    else if (score >= 3) message = "Good job! You know quite a bit about Minecraft.";
+    else if (score >= 3) message = "Good job";
 
     result.innerHTML = `
         <h2>You scored ${score} out of ${questions.length}!</h2>
