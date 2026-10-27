@@ -31,51 +31,72 @@ const quiz = document.querySelector("#quiz-form");
 const questionList = document.querySelector("#quiz-questions");
 const result = document.querySelector("#quiz-result");
 
-questionList.innerHTML = questions.map((item, i) => `
-    <fieldset class="question">
-        <legend>${i + 1}. ${item.question}</legend>
-        ${item.answers.map((answer, j) => `
-            <label class="answer">
-                <input type="radio" name="question-${i}" value="${j}">
-                <span>${answer}</span>
-            </label>
-        `).join("")}
-    </fieldset>
-`).join("");
+let questionHTML = "";
 
-quiz.addEventListener("submit", (event) => {
+for (let i = 0; i < questions.length; i++) {
+    questionHTML += `<fieldset class="question">
+        <legend>${i + 1}. ${questions[i].question}</legend>`;
+
+    for (let j = 0; j < questions[i].answers.length; j++) {
+        questionHTML += `<label class="answer">
+            <input type="radio" name="question-${i}" value="${j}">
+            <span>${questions[i].answers[j]}</span>
+        </label>`;
+    }
+
+    questionHTML += "</fieldset>";
+}
+
+questionList.innerHTML = questionHTML;
+
+quiz.addEventListener("submit", function(event) {
     event.preventDefault();
-    const unanswered = questions.findIndex((_, i) =>
-        !quiz.querySelector(`input[name="question-${i}"]:checked`)
-    );
 
-    if (unanswered !== -1) {
-        result.textContent = "Answer every question";
-        result.hidden = false;
-        quiz.querySelector(`input[name="question-${unanswered}"]`).focus();
-        return;
+    for (let i = 0; i < questions.length; i++) {
+        let selectedAnswer = quiz.querySelector(`input[name="question-${i}"]:checked`);
+
+        if (selectedAnswer === null) {
+            result.textContent = "Answer every question";
+            result.hidden = false;
+            quiz.querySelector(`input[name="question-${i}"]`).focus();
+            return;
+        }
     }
 
     let score = 0;
-    questions.forEach((item, i) => {
-        const selected = quiz.querySelector(`input[name="question-${i}"]:checked`);
-        const correct = Number(selected.value) === item.correct;
-        const fieldset = selected.closest("fieldset");
+
+    for (let i = 0; i < questions.length; i++) {
+        let selectedAnswer = quiz.querySelector(`input[name="question-${i}"]:checked`);
+        let question = questions[i];
+        let fieldset = selectedAnswer.closest("fieldset");
         const feedback = document.createElement("p");
 
-        fieldset.classList.add(correct ? "correct" : "incorrect");
         feedback.className = "feedback";
-        feedback.textContent = correct ? "Correct!" : `The answer is: ${item.answers[item.correct]}.`;
-        fieldset.append(feedback);
-        if (correct) score++;
-    });
 
-    quiz.querySelectorAll("input").forEach((input) => input.disabled = true);
+        if (Number(selectedAnswer.value) === question.correct) {
+            score++;
+            fieldset.classList.add("correct");
+            feedback.textContent = "Correct!";
+        } else {
+            fieldset.classList.add("incorrect");
+            feedback.textContent = `The answer is: ${question.answers[question.correct]}.`;
+        }
+
+        fieldset.append(feedback);
+    }
+
+    let inputs = quiz.querySelectorAll("input");
+    for (let i = 0; i < inputs.length; i++) {
+        inputs[i].disabled = true;
+    }
     quiz.querySelector('button[type="submit"]').disabled = true;
 
     let message = "Good try";
-    if (score === questions.length) message = "Perfect score";
-    else if (score >= 3) message = "Good job";
+    if (score === questions.length) {
+        message = "Perfect score";
+    } else if (score >= 3) {
+        message = "Good job";
+    }
 
     result.innerHTML = `
         <h2>You scored ${score} out of ${questions.length}!</h2>
@@ -86,14 +107,23 @@ quiz.addEventListener("submit", (event) => {
     result.focus();
 });
 
-result.addEventListener("click", (event) => {
-    if (event.target.id !== "try-again") return;
+result.addEventListener("click", function(event) {
+    if (event.target.id !== "try-again") {
+        return;
+    }
+
     quiz.reset();
-    quiz.querySelectorAll("input").forEach((input) => input.disabled = false);
+    let inputs = quiz.querySelectorAll("input");
+    for (let i = 0; i < inputs.length; i++) {
+        inputs[i].disabled = false;
+    }
     quiz.querySelector('button[type="submit"]').disabled = false;
-    questionList.querySelectorAll(".question").forEach((item) => {
-        item.classList.remove("correct", "incorrect");
-        item.querySelector(".feedback").remove();
-    });
+
+    let questionFields = questionList.querySelectorAll(".question");
+    for (let i = 0; i < questionFields.length; i++) {
+        questionFields[i].classList.remove("correct", "incorrect");
+        questionFields[i].querySelector(".feedback").remove();
+    }
+
     result.hidden = true;
 });
