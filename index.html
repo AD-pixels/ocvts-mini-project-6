@@ -1,9 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Test your knowledge of Minecraft with a short multiple-choice quiz.">
+    <title>Minecraft Quiz</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/quiz.js" defer></script>
 </head>
 <body>
-    
+    <main class="quiz">
+        <header class="quiz-header">
+            <p class="eyebrow">A quick knowledge check</p>
+            <h1>Minecraft Quiz</h1>
+            <p>Pick an answer for each question, then see how you did.</p>
+        </header>
+
+        <form id="quiz-form">
+            <div id="quiz-questions" aria-label="Quiz questions"></div>
+            <button class="submit-button" type="submit">Submit Quiz</button>
+        </form>
+
+        <section id="quiz-result" class="result" aria-live="polite" hidden></section>
+    </main>
 </body>
 </html>
