@@ -16,13 +16,13 @@ const questions = [
         correct: 0
     },
     {
-        question: "A redstone comparator in compare mode receives a side signal stronger than its rear input. What does it output?",
-        answers: ["The side signal's strength", "The rear signal's strength", "No signal", "A signal one strength weaker than the rear input"],
+        question: "How far do you travel in the Overworld for every 1 block traveled in the Nether?",
+        answers: ["2 blocks", "4 blocks", "8 blocks", "16 blocks"],
         correct: 2
     },
     {
-        question: "When traveling from the Nether to the Overworld, how do horizontal coordinates relate?",
-        answers: ["Multiply both coordinates by 8", "Divide both coordinates by 8", "Add 8 to both coordinates", "The coordinates stay the same"],
+        question: "What is the max height for a nether portal?",
+        answers: ["23 blocks", "21 blocks", "15 blocks", "5 blocks"],
         correct: 0
     }
 ];
