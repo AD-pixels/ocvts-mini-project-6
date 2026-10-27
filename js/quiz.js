@@ -74,7 +74,7 @@ quiz.addEventListener("submit", (event) => {
     quiz.querySelector('button[type="submit"]').disabled = true;
 
     let message = "Good try";
-    if (score === questions.length) message = "Perfect score! You know your Minecraft stuff.";
+    if (score === questions.length) message = "Perfect score";
     else if (score >= 3) message = "Good job";
 
     result.innerHTML = `
